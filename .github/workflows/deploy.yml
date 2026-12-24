@@ -19,7 +19,7 @@ jobs:
                 host: ${{secrets.AWS_SSH_HOST}}
                 username: ubuntu
                 key: ${{secrets.AWS_SSH_SECRET}}
-                script: 
+                script: |
                     cd /home/ubuntu/github-action-cicd
-                    git pull
-                    docker compose up -d --build
+                    git pull origin main
+                    sudo docker compose up -d --build
