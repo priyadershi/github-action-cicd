@@ -16,10 +16,9 @@ jobs:
             - name: Deploy via SSH from AWS
               uses: appleboy/ssh-action@v1.0.3
               with:
-                # host: ${{secrets.AWS_SSH_HOST}}
-                host: 54.252.231.147
+                host: ${{secrets.AWS_SSH_HOST}}
                 username: ubuntu
-                key: ${{secrets.AWS_SSH_KEY}}
+                key: ${{secrets.AWS_SSH_SECRET}}
                 script: 
                     cd /home/ubuntu/github-action-cicd
                     git pull
