@@ -16,7 +16,8 @@ jobs:
             - name: Deploy via SSH from AWS
               uses: appleboy/ssh-action@v1.0.3
               with:
-                host: ${{secrets.AWS_SSH_HOST}}
+                # host: ${{secrets.AWS_SSH_HOST}}
+                host: 54.252.231.147
                 username: ubuntu
                 key: ${{secrets.AWS_SSH_KEY}}
                 script: 
