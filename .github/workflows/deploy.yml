@@ -1,0 +1,25 @@
+name: Deploy React Applicaiton to Hostinger
+
+on:
+    push: 
+        branches: 
+            - main
+
+jobs: 
+    deploy:
+        runs-on: ubuntu-latest
+
+        steps: 
+            - name: Checkout Code
+              uses: actions/checkout@v4
+
+            - name: Deploy via SSH from AWS
+              uses: appleboy/ssh-action@v1.0.3
+              with:
+                host: ${{secrets.AWS_SSH_HOST}}
+                username: root
+                key: ${{secrets.AWS_SSH_KEY}}
+                script: 
+                    cd /home/ubuntu/github-action-cicd
+                    git pull
+                    sudo docker compose up -d --build
