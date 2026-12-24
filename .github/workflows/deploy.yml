@@ -17,9 +17,10 @@ jobs:
               uses: appleboy/ssh-action@v1.0.3
               with:
                 host: ${{secrets.AWS_SSH_HOST}}
-                username: ubuntu
+                username: ec2-user
                 key: ${{secrets.AWS_SSH_SECRET}}
                 script: |
-                    cd /home/ubuntu/github-action-cicd
+                    cd /home/ec2-user/github-action-cicd
                     git pull origin main
-                    sudo docker compose up -d --build
+                    sudo docker build -t my-app .
+                    sudo docker run -d -p 80:80 --name my-app my-app
